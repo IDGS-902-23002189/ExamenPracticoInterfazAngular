@@ -1,0 +1,53 @@
+<div class="banner">
+  <img
+    class="banner-img"
+    src="https://ganzitos.com/cdn/shop/files/BANNERS_WEB_5.jpg?v=1782470156&width=1400"
+    alt="Banner">
+</div>
+
+<div class="container py-5">
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border" role="status"></div>
+    <p class="mt-2">Cargando productos...</p>
+  </div>
+
+  <div *ngIf="!loading">
+
+    <div class="row g-4">
+
+      <div class="col-12 col-md-6 col-lg-4"
+           *ngFor="let p of ultimosProductos">
+
+        <div class="product-card">
+
+<div class="img-wrapper">
+            <img
+              [src]="'https://localhost:7077/' + p.imagen"
+              [alt]="p.nombre">
+          </div>
+
+          <div class="product-info">
+
+            <h5>{{ p.nombre }}</h5>
+
+            <p>{{ p.descripcion }}</p>
+
+            <div class="price">
+              ${{ p.precio }}
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+    <div *ngIf="ultimosProductos.length === 0" class="text-center my-5">
+      <p>No hay productos disponibles</p>
+    </div>
+
+  </div>
+
+</div>

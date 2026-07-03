@@ -1,0 +1,23 @@
+<div class="buscador">
+
+  <input
+    type="text"
+    placeholder="Buscar producto..."
+    [(ngModel)]="nombre"
+    (input)="buscarProducto()" />
+
+</div>
+
+<div class="categorias">
+
+  <button
+    type="button"
+    *ngFor="let categoria of categorias"
+    (click)="seleccionarCategoria(categoria.categoriaId)"
+    [class.seleccionada]="categoriaSeleccionada === categoria.categoriaId">
+
+    {{ categoria.nombre }}
+
+  </button>
+
+</div>

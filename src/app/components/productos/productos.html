@@ -1,0 +1,11 @@
+
+
+<app-buscador
+  (buscar)="recibirBusqueda($event)"
+  (categoriaSeleccionadaChange)="recibirCategoria($event)">
+</app-buscador>
+
+<app-listado-productos
+  [textoBusqueda]="textoBusqueda"
+  [categoriaSeleccionada]="categoriaSeleccionada">
+</app-listado-productos>
